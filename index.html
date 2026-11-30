@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Académie Trading</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14213d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Académie Trading">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{--bg:#eef2f6;--card:#fff;--ink:#14213d;--mut:#5b6b82;--line:#d5dde8;--th:#0b7a7c;--pr:#b36a00;--ok:#2f9e5b;--bad:#c0392b;--ac:#14213d;--ac-t:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1621;--card:#16222f;--ink:#e6ecf3;--mut:#9aabc0;--line:#2a3a4d;--th:#3cc3c6;--pr:#f0a53a;--ok:#4cc380;--bad:#ef7b6d;--ac:#e6ecf3;--ac-t:#0e1621;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1621;--card:#16222f;--ink:#e6ecf3;--mut:#9aabc0;--line:#2a3a4d;--th:#3cc3c6;--pr:#f0a53a;--ok:#4cc380;--bad:#ef7b6d;--ac:#e6ecf3;--ac-t:#0e1621;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;padding-bottom:76px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:1.15}
+header{padding:20px 16px 12px;max-width:720px;margin:0 auto}
+h1{font-size:26px;font-weight:800}
+.sub{color:var(--mut);margin:4px 0 12px}
+.prog{display:flex;align-items:center;gap:10px}
+.track{flex:1;height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+#bar{height:100%;width:0;background:var(--ok);transition:width .3s}
+#pct{font-weight:600;min-width:44px;text-align:right}
+main{max-width:720px;margin:0 auto;padding:0 16px 16px}
+.weeks{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}
+.wk{flex:0 0 auto;min-width:48px;padding:8px 10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:600 15px inherit;cursor:pointer}
+.wk.ok{border-color:var(--ok)}
+.wk.on{background:var(--ac);color:var(--ac-t);border-color:var(--ac)}
+h2{font-size:22px;margin:4px 0 12px}
+.day{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--th);border-radius:12px;padding:14px;margin-bottom:12px}
+.day.P{border-left-color:var(--pr)}.day.B{border-left-color:var(--mut)}
+.day.done{opacity:.72}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.dn{font-weight:600}
+.tag{font-size:14px;font-weight:600;color:var(--th)}.P .tag{color:var(--pr)}.B .tag{color:var(--mut)}
+.day h3{font-size:18px;margin:4px 0 6px}
+.day ul{margin:0 0 10px;padding-left:20px}
+.chk{border:1.5px solid var(--line);background:transparent;color:var(--ink);padding:8px 12px;border-radius:8px;font:600 14px inherit;cursor:pointer}
+.chk[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#fff}
+.quiz,.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.quiz h3,.box h3{font-size:18px;margin-bottom:6px}
+.opt{display:block;width:100%;text-align:left;margin-top:8px;padding:10px 12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;font:inherit;cursor:pointer}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,transparent)}
+.ex{color:var(--mut);margin:10px 0 0}
+.note{color:var(--mut);font-size:14px;margin:8px 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
+.st b{display:block;font:800 20px "Bricolage Grotesque",sans-serif}
+.st span{color:var(--mut);font-size:14px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+form .w{grid-column:1/-1}
+label{font-size:14px;color:var(--mut);display:block}
+input,select{width:100%;padding:9px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.btn{padding:11px 14px;border:0;border-radius:10px;background:var(--ac);color:var(--ac-t);font:600 16px inherit;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--mut);border:1.5px solid var(--line);font-size:14px}
+.tr{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+.pos{color:var(--ok)}.neg{color:var(--bad)}
+.tr small{display:block;color:var(--mut)}
+.tr button{background:none;border:0;color:var(--mut);font:inherit;cursor:pointer;text-decoration:underline}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;padding:14px 8px;border:0;background:none;color:var(--mut);font:600 16px inherit;cursor:pointer}
+nav button.on{color:var(--ink);box-shadow:inset 0 3px 0 var(--th)}
+svg.ch{width:100%;height:auto;background:var(--bg);border:1px solid var(--line);border-radius:10px}svg.ch polyline{fill:none;stroke:var(--th);stroke-width:2}.row{display:flex;gap:8px;margin:10px 0}.row .btn{flex:1}.btn.buy{background:var(--ok);color:#fff}.btn.sell{background:var(--bad);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--th);outline-offset:2px}
+.les{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}.les>p{margin:0 0 10px}
+.term,.exb,.att{padding:9px 12px;margin:10px 0;border-radius:0 10px 10px 0;border-left:5px solid var(--th);background:color-mix(in srgb,var(--th) 10%,transparent)}
+.term b,.exb b,.att b{display:block;color:var(--th);font-family:"Bricolage Grotesque",system-ui,sans-serif}.term span,.exb span,.att span{display:block;margin-top:2px}
+.term{margin-left:10px}.exb{border-left-color:var(--pr);background:color-mix(in srgb,var(--pr) 12%,transparent)}.exb b{color:var(--pr)}
+.att{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}.att b{color:var(--bad)}
+</style></head>
+<body>
+<header>
+<h1 style="display:flex;align-items:center;gap:10px"><img src="icons/icon-192.png" alt="" width="40" height="40" style="border-radius:10px">Académie Trading</h1>
+<p class="sub">12 semaines : jours de théorie, jours de pratique en démo, bilan le vendredi.</p>
+<div class="prog"><div class="track"><div id="bar"></div></div><span id="pct">0 %</span></div>
+</header>
+<main id="main"></main>
+<nav><button data-t="plan">Programme</button><button data-t="sim">Simulateur</button><button data-t="jr">Journal</button></nav>
+<script>
+const DN=["Lundi","Mardi","Mercredi","Jeudi","Vendredi"],LB={T:"Théorie",P:"Pratique",B:"Bilan"};
+const BIL=["Bilan de la semaine","Remplis ton journal de trades|Relis tes notes de la semaine|Fais le test de la semaine ci-dessous"];
+const WK=[
+{t:"Les marchés et le vocabulaire",d:[
+["Marchés, actifs et acteurs","Actions, ETF, devises, matières premières|Trading et investissement : la différence|Bid, ask et spread"],
+["Découvrir ton outil de démo","Crée un compte démo (aucun argent réel)|Ouvre un actif liquide en bougies journalières|Repère le prix, le bid et l’ask"],
+["Long, short et liquidité","Acheter pour une hausse, vendre pour une baisse|Pourquoi la liquidité réduit le coût|Horaires d’ouverture des marchés"],
+["Premiers ordres fictifs","Passe un achat et une vente en démo|Note le spread payé|Ferme les positions"]],
+q:["Que mesure le spread ?",["Le gain d’un trade","L’écart entre prix d’achat et prix de vente","Le volume du jour"],1,"C’est un coût implicite à chaque trade."]},
+{t:"Les ordres et le levier",d:[
+["Types d’ordres","Ordre au marché et ordre limite|Stop-loss : limiter la perte|Take-profit : sécuriser le gain"],
+["Ordres avec protection","Passe 3 ordres avec stop-loss et take-profit|Teste un ordre limite non exécuté|Note ce qui se passe"],
+["Le levier","Il amplifie gains et pertes|Marge et appel de marge|Pourquoi les débutants évitent un fort levier"],
+["Simuler l’effet du levier","Compare le même trade avec et sans levier|Calcule la perte maximale avant d’entrer|Reporte-le dans le journal"]],
+q:["Le levier permet de…",["Supprimer le risque","Éviter le spread","Amplifier les gains et les pertes"],2,"Il augmente l’exposition, donc le risque."]},
+{t:"Tendances, supports et résistances",d:[
+["Lire une tendance","Haussière, baissière ou latérale|Sommets et creux successifs|Changer d’échelle de temps"],
+["Tracer des tendances","Trace 3 lignes de tendance sur un actif|Compare journalier et hebdomadaire|Fais une capture et annote-la"],
+["Supports et résistances","Zones où le prix rebondit ou bute|Cassure et confirmation|Rôle inversé après une cassure"],
+["Repérer les zones","Marque 3 supports et 3 résistances|Observe 5 réactions du prix|Journal : ce qui a fonctionné ou non"]],
+q:["Une tendance haussière se reconnaît à…",["Un volume nul","Des sommets et des creux de plus en plus hauts","Un spread très large"],1,"Chaque sommet et chaque creux dépasse le précédent."]},
+{t:"Chandeliers et volumes",d:[
+["Les bougies japonaises","Corps, mèches, ouverture et clôture|Marteau, doji, avalement|Un signal seul ne suffit pas"],
+["Identifier les bougies","Trouve 5 exemples de chaque motif dans l’historique|Regarde ce qui a suivi|Estime un taux de réussite"],
+["Le volume","Quantité échangée sur une période|Un mouvement confirmé par le volume|Volume faible : prudence"],
+["Croiser prix et volume","Repère 3 cassures à fort volume et 3 à faible volume|Compare la suite|Note tes conclusions"]],
+q:["Que montre le corps d’une bougie ?",["L’écart entre l’ouverture et la clôture","Le volume","Le spread"],0,"Les mèches montrent les extrêmes de la période."]},
+{t:"Indicateurs : moyennes mobiles et RSI",d:[
+["Moyennes mobiles","Elles lissent le prix|Croisement de moyennes|Un indicateur suit le prix avec retard"],
+["Ajouter des moyennes mobiles","Ajoute une MM20 et une MM50|Note 5 croisements et la suite|Observe en marché latéral"],
+["Le RSI","Oscillateur de 0 à 100|Surachat au-dessus de 70, survente sous 30|Il peut rester extrême en forte tendance"],
+["Tester le RSI","Ajoute le RSI au graphique|Repère 5 signaux et leur issue|Compare avec la tendance"]],
+q:["Un RSI supérieur à 70 signale généralement…",["Une zone de survente","Un volume élevé","Une zone de surachat"],2,"À interpréter avec prudence en forte tendance."]},
+{t:"Analyse fondamentale",d:[
+["États financiers","Chiffre d’affaires, résultat net, dette|Ratios : PER, marge, rendement|Comparer à un concurrent"],
+["Fiche d’entreprise","Choisis une entreprise cotée|Note activité, chiffres clés et risques|Compare avec un concurrent"],
+["Valorisation","Valeur et prix|Croissance, secteur, cycle|Les limites des ratios"],
+["Croiser fondamental et graphique","Regarde le cours après la dernière publication de résultats|Note la réaction|Reporte dans le journal"]],
+q:["Le PER compare…",["La dette au capital","Le volume au prix","Le cours au bénéfice par action"],2,"Il indique combien le marché paie pour 1 € de bénéfice."]},
+{t:"Macroéconomie et calendrier",d:[
+["Macroéconomie","Inflation, taux directeurs, croissance, emploi|Banques centrales : BCE et Fed|Effets sur actions, devises, obligations"],
+["Calendrier économique","Repère les 5 publications de la semaine|Écris ton scénario|Observe la réaction du marché"],
+["Volatilité et actualité","Les annonces augmentent la volatilité|Éviter de trader sans plan pendant une annonce|Choisir des sources fiables"],
+["Journal de marché","Note chaque jour 3 faits qui ont bougé le marché|Relie-les aux prix observés|Résume en 5 lignes"]],
+q:["Une hausse des taux directeurs rend souvent…",["Le crédit plus cher","Le crédit gratuit","Le spread nul"],0,"L’effet sur les marchés dépend aussi des attentes."]},
+{t:"Gestion du risque",d:[
+["Risque par trade","Risquer 1 à 2 % du capital au maximum|Taille de position = risque ÷ distance du stop|Perte maximale décidée avant l’entrée"],
+["Calculer ses tailles","Avec un capital démo de 10 000 : calcule 5 tailles de position|Place les stops en conséquence|Vérifie la perte maximale"],
+["Ratio gain/risque","Viser un gain supérieur au risque|Taux de réussite et ratio : trouver l’équilibre|Diversifier"],
+["Mesurer son ratio","Calcule le ratio de 5 trades passés en démo|Compare avec ton taux de réussite|Reporte dans le journal"]],
+q:["La taille de position se calcule avec…",["Capital ÷ 2","Le risque en € ÷ la distance au stop","Prix × volume"],1,"On fixe d’abord la perte acceptable."]},
+{t:"Le plan de trading",d:[
+["Construire son plan","Marché, horizon, condition d’entrée|Règles de sortie et de risque|Ce qu’on ne fait jamais"],
+["Écrire son plan","Rédige ton plan sur une page|Demande-moi de le relire|Garde-le sous les yeux"],
+["Checklist avant chaque trade","Tendance ? Zone ? Risque ? Ratio ?|Un critère manque : pas de trade|Garder une trace de la décision"],
+["Appliquer la checklist","Utilise-la sur 5 trades en démo|Note les trades évités|Reporte dans le journal"]],
+q:["Un plan de trading sert à…",["Garantir les gains","Éviter tout risque","Fixer les règles avant d’entrer"],2,"La décision se prend avant, pas sous l’émotion."]},
+{t:"Le backtesting",d:[
+["Principe du backtest","Tester des règles sur l’historique|Biais : survie, sur-optimisation|Taille de l’échantillon"],
+["Backtest manuel","Applique ton plan à 20 situations passées|Note chaque résultat dans le journal|Calcule taux de réussite et ratio"],
+["Lire ses statistiques","Espérance de gain|Série de pertes consécutives maximale|Quand revoir son plan"],
+["Améliorer ton plan","Ajuste une seule règle|Re-teste sur une autre période|Compare les résultats"]],
+q:["Le backtest consiste à…",["Prédire le prix de demain","Acheter à crédit","Tester des règles sur des données passées"],2,"Il ne garantit pas les résultats futurs."]},
+{t:"Psychologie et discipline",d:[
+["Émotions de marché","Peur, cupidité, FOMO|Surtrading et envie de revanche|Accepter la perte comme un coût"],
+["Journal émotionnel","Note ton état avant et après chaque trade démo|Repère les décisions impulsives|Fixe-toi une règle de pause"],
+["Discipline","Routine avant et après séance|Limite de perte quotidienne|Faire des pauses"],
+["Simulation sous contrainte","Fixe une perte maximale par jour en démo|Respecte-la toute la semaine|Fais le bilan"]],
+q:["Le FOMO, c’est…",["Un type d’ordre","La peur de rater une opportunité","Un indicateur technique"],1,"Il pousse à entrer trop tard ou sans plan."]},
+{t:"Bilan et suite",d:[
+["Faire le bilan","Analyse ton journal des 3 derniers mois|Points forts et faiblesses|Objectifs suivants"],
+["Démo continue","Trade en démo selon ton plan|Zéro écart aux règles|Mesure ta régularité"],
+["Et ensuite ?","Rester en démo tant que les résultats ne sont pas réguliers|Certifications : AMF, CFA Society, Coursera|Ne jamais risquer d’argent dont tu as besoin"],
+["Revue finale","Relis tes notes|Mets à jour ton plan|Fixe un objectif pour les 3 mois suivants"]],
+q:["Avant de passer au réel, il vaut mieux avoir…",["Un fort levier","Des résultats réguliers en démo sur plusieurs mois","Aucun plan"],1,"Et n’engager que de l’argent qu’on peut se permettre de perdre."]}
+];
+const LC=[
+[["Un marché est un lieu, souvent électronique, où acheteurs et vendeurs échangent des actifs à un prix fixé par l’offre et la demande.",[["Les actifs","Actions (parts d’entreprise), ETF (panier d’actifs coté), devises (EUR/USD), matières premières (or, pétrole)."],["Trading ou investissement","Le trading cherche à profiter de mouvements courts ; l’investissement consiste à détenir sur plusieurs années."],["Bid, ask, spread","Bid : prix auquel tu vends. Ask : prix auquel tu achètes. Spread : l’écart entre les deux, un coût payé à chaque trade."]],"Bid 99,90 et ask 100,10 : le spread vaut 0,20. Si tu achètes puis revends aussitôt, tu perds ce 0,20.","Un spread large rend un actif plus cher à trader."],
+["Acheter, c’est « aller long » ; vendre sans posséder, c’est « aller short ». Les deux sont possibles sur la plupart des marchés.",[["Long","Tu achètes en espérant une hausse. Ta perte maximale est ta mise."],["Short","Tu vends en espérant une baisse, puis tu rachètes plus tard, moins cher."],["Liquidité","Facilité à acheter ou vendre sans faire bouger le prix. Forte liquidité = spread faible."]],"Tu achètes à 50 et vends à 55 : +5 par unité en long. En short, la même évolution te ferait perdre 5.","Un short peut perdre plus que la mise, car le prix peut monter sans limite."]],
+[["Un ordre est une instruction donnée à ton courtier. Le type d’ordre décide à quel prix et dans quelles conditions il s’exécute.",[["Ordre au marché","Exécuté tout de suite au meilleur prix disponible. Rapide, mais le prix n’est pas garanti."],["Ordre limite","Exécuté seulement au prix choisi ou mieux. Le prix est garanti, pas l’exécution."],["Stop-loss","Ferme la position si le prix va contre toi : il limite la perte."],["Take-profit","Ferme la position quand le gain visé est atteint."]],"Achat à 100, stop-loss à 98, take-profit à 106 : tu risques 2 pour gagner 6.","Place le stop-loss avant d’entrer, pas après."],
+["Le levier permet de contrôler une position plus grande que ton capital, grâce à un prêt du courtier (la marge).",[["Effet du levier","Il multiplie les gains et les pertes dans la même proportion."],["Marge","Somme bloquée en garantie pour ouvrir la position."],["Appel de marge","Si les pertes dépassent un seuil, le courtier ferme tes positions."]],"Avec un levier ×10 et 1 000 €, tu contrôles 10 000 €. Une baisse de 10 % efface tout ton capital.","Les débutants évitent un fort levier : il accélère les pertes."]],
+[["Une tendance est la direction générale du prix sur une période donnée.",[["Haussière","Sommets et creux de plus en plus hauts."],["Baissière","Sommets et creux de plus en plus bas."],["Latérale","Le prix oscille dans un couloir sans direction claire."],["Échelle de temps","Une tendance journalière peut contredire la tendance hebdomadaire : regarde plusieurs échelles."]],"Si chaque creux (80, 85, 91) est plus haut que le précédent, la tendance est haussière.","Une tendance dure jusqu’à ce qu’elle casse : ne pars pas à contre-courant sans raison."],
+["Un support est une zone où le prix a tendance à rebondir ; une résistance est une zone où il bute.",[["Support","Zone basse où les acheteurs reviennent."],["Résistance","Zone haute où les vendeurs reprennent la main."],["Cassure","Le prix traverse la zone. Attends une confirmation avant d’agir."],["Rôle inversé","Un support cassé devient souvent une résistance, et inversement."]],"Le prix rebondit trois fois vers 100 : 100 est un support. S’il passe sous 100 puis bute dessus, il est devenu résistance.","Ce sont des zones, pas des lignes exactes."]],
+[["Une bougie résume une période : ouverture, clôture, plus haut et plus bas.",[["Corps","Écart entre ouverture et clôture. Vert ou plein selon que le prix a monté ou baissé."],["Mèches","Les extrêmes atteints pendant la période."],["Marteau, doji, avalement","Marteau : longue mèche basse. Doji : ouverture ≈ clôture, hésitation. Avalement : une bougie englobe la précédente."]],"Une longue mèche basse après une baisse montre que des acheteurs ont repoussé le prix vers le haut.","Un motif seul ne suffit pas : confirme-le avec la tendance et une zone."],
+["Le volume est la quantité échangée sur une période. Il mesure l’intérêt du marché pour un mouvement.",[["Volume fort","Le mouvement est suivi par beaucoup d’acteurs : il est plus crédible."],["Volume faible","Le mouvement peut être un faux signal."],["Cassure et volume","Une cassure de résistance avec un volume élevé est plus fiable."]],"Le prix dépasse 100 avec trois fois le volume habituel : la cassure est plus solide que sur un volume faible.","Un volume faible appelle à la prudence."]],
+[["Une moyenne mobile (MM) est la moyenne des derniers prix : elle lisse le bruit et montre la tendance.",[["MM20 et MM50","Moyennes sur 20 et 50 périodes. La courte réagit vite, la longue est plus stable."],["Croisement","Quand la courte passe au-dessus de la longue, signal haussier ; en dessous, baissier."],["Retard","Une MM suit le prix, elle ne le devance pas."]],"Une MM20 qui croise au-dessus de la MM50 peut annoncer un début de hausse.","En marché latéral, les croisements donnent beaucoup de faux signaux."],
+["Le RSI est un oscillateur de 0 à 100 qui mesure la vigueur d’un mouvement récent.",[["Surachat","RSI au-dessus de 70 : le prix a beaucoup monté, un repli est possible."],["Survente","RSI sous 30 : le prix a beaucoup baissé, un rebond est possible."],["Zone neutre","Entre 30 et 70, pas de signal particulier."]],"Un RSI à 78 après une forte hausse invite à la prudence, sans être une consigne de vendre.","En forte tendance, le RSI peut rester extrême longtemps."]],
+[["L’analyse fondamentale évalue la valeur d’une entreprise à partir de ses comptes et de son activité.",[["Chiffre d’affaires","Ventes totales de l’entreprise."],["Résultat net","Ce qui reste après toutes les charges."],["Dette","Ce que l’entreprise doit : trop de dette augmente le risque."],["Ratios","PER, marge, rendement : ils permettent de comparer des entreprises."]],"Deux entreprises du même secteur : compare leurs marges et leur dette avant de dire laquelle est la plus solide.","Compare toujours avec des entreprises du même secteur."],
+["La valeur est ce que vaut une entreprise ; le prix est ce que le marché en demande. Les deux peuvent différer.",[["PER","Cours ÷ bénéfice par action : combien tu paies pour 1 € de bénéfice."],["Croissance et secteur","Un PER élevé peut se justifier par une forte croissance."],["Limites","Les ratios dépendent des prévisions et du cycle économique."]],"Un PER de 10 contre 40 : la seconde est plus chère, mais peut croître plus vite.","Un ratio isolé ne donne jamais la réponse."]],
+[["La macroéconomie étudie l’économie dans son ensemble. Ses chiffres font bouger tous les marchés.",[["Indicateurs","Inflation, croissance, emploi."],["Taux directeurs","Fixés par les banques centrales (BCE, Fed) : ils rendent le crédit plus ou moins cher."],["Effets","Des taux en hausse pèsent souvent sur les actions et soutiennent la monnaie concernée."]],"La Fed relève ses taux : le dollar monte souvent, car il devient plus rémunérateur.","Ce qui compte, c’est l’écart avec les attentes du marché."],
+["Les annonces économiques créent de la volatilité : le prix bouge vite et fort.",[["Calendrier économique","Liste des publications à venir, avec l’heure et l’importance."],["Volatilité","Ampleur des variations. Elle augmente le gain possible et le risque."],["Sources fiables","Sites officiels, agences de presse, banques centrales."]],"Le jour d’une annonce sur l’inflation, le prix peut bondir en quelques secondes.","Ne trade pas une annonce sans plan."]],
+[["Le risque par trade est la part du capital que tu acceptes de perdre sur une position.",[["Règle des 1 à 2 %","Ne risque pas plus de 1 à 2 % du capital sur un trade."],["Taille de position","Risque en € ÷ distance jusqu’au stop."],["Perte maximale","Décidée avant l’entrée, jamais après."]],"Capital 10 000, risque 1 % = 100. Stop à 2 de l’entrée : taille = 100 ÷ 2 = 50 unités.","Une série de pertes ne doit jamais te mettre hors jeu."],
+["Le ratio gain/risque compare le gain visé à la perte acceptée.",[["Calcul","Gain visé ÷ perte maximale."],["Équilibre","Avec un ratio de 2, tu peux être rentable même en gagnant moins d’un trade sur deux."],["Diversifier","Ne mets pas tout sur un seul actif."]],"Risque 100 pour gagner 200 : ratio de 2. Avec 40 % de trades gagnants, tu restes rentable.","Un bon ratio ne remplace pas un plan."]],
+[["Un plan de trading est un ensemble de règles écrites à l’avance qui encadrent chaque décision.",[["Contenu","Marché et horizon, condition d’entrée, règles de sortie, règles de risque."],["Interdits","Ce que tu ne fais jamais : trader sans stop, doubler après une perte."],["Écrit","Un plan écrit se vérifie ; un plan dans la tête se contourne."]],"Plan : tendance haussière, achat sur support, stop sous le support, risque 1 %.","La décision se prend avant le trade, pas sous l’émotion."],
+["La checklist est une liste de contrôle rapide avant chaque trade.",[["Quatre questions","Tendance ? Zone ? Risque ? Ratio ?"],["Un critère manque","Pas de trade."],["Trace","Note la décision dans le journal, même quand tu n’entres pas."]],"Tendance haussière, support proche, risque 1 %, ratio 2 : les quatre cases sont cochées, tu peux entrer.","Un trade évité par la checklist est une victoire."]],
+[["Le backtest consiste à appliquer tes règles à des données passées pour estimer leur valeur.",[["Manuel","Tu parcours l’historique et notes chaque trade qu’aurait donné ton plan."],["Biais","Sur-optimisation : règles ajustées au passé. Survie : seuls les actifs encore cotés sont visibles."],["Échantillon","Trop peu de trades ne prouve rien : vise au moins 20 à 30."]],"Sur 20 situations passées, ton plan en donne 8 gagnantes : taux de réussite de 40 %.","Le passé ne garantit pas le futur."],
+["Les statistiques disent si ton plan tient la route.",[["Espérance","Gain moyen × taux de réussite − perte moyenne × taux d’échec. Positive = plan rentable en moyenne."],["Série de pertes","Repère la plus longue série perdante pour savoir à quoi t’attendre."],["Révision","Change une seule règle à la fois, puis re-teste."]],"Gain moyen 200, perte moyenne 100, réussite 40 % : 0,4×200 − 0,6×100 = +20.","Ne change pas ton plan après quelques trades : attends un échantillon suffisant."]],
+[["Les émotions sont la première cause d’erreur des traders.",[["Peur","Fait sortir trop tôt ou empêche d’entrer."],["Cupidité","Fait garder trop longtemps ou grossir les positions."],["FOMO","Peur de rater une occasion : on entre tard et sans plan."],["Revanche","Vouloir se refaire après une perte conduit au surtrading."]],"Après une perte, tu doubles ta taille pour te refaire : c’est de la revanche, pas de la stratégie.","La perte est un coût normal du métier."],
+["La discipline transforme ton plan en habitudes.",[["Routine","Avant la séance : plan et calendrier. Après : journal."],["Limite journalière","Une perte maximale par jour : atteinte, tu arrêtes."],["Pauses","Après une série de pertes, éloigne-toi des écrans."]],"Limite à 2 % par jour : à la deuxième perte de 1 %, tu fermes la plateforme.","Respecter les règles compte plus que gagner chaque trade."]],
+[["Le bilan transforme trois mois de pratique en décisions concrètes.",[["Journal","Relis tous tes trades : taux de réussite, ratio, erreurs répétées."],["Points forts","Ce qui marche : à garder."],["Faiblesses","Ce qui coûte : à corriger en premier."]],"Si la plupart de tes pertes viennent de trades sans stop, ta priorité est évidente.","Un bilan sans chiffres reste une impression."],
+["Réussir en démo ne suffit pas à passer au réel : les émotions changent quand l’argent est vrai.",[["Régularité","Reste en démo tant que tes résultats ne sont pas réguliers sur plusieurs mois."],["Formation","Certifications et ressources : AMF, CFA Society, Coursera."],["Argent réel","Commence petit, avec une somme dont tu n’as pas besoin."]],"Trois mois de résultats stables en respectant ton plan à 100 % : bon signe pour envisager un petit montant réel.","Ne risque jamais l’argent dont tu as besoin."]]
+];
+const S={done:{},qz:{},tr:[],sim:null};let LS=null,W=1,tab="plan",ref=null,msg="",msg2="",AS=0;const FV={u:1,sl:"",tp:""};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>(+n).toLocaleString("fr-FR",{maximumFractionDigits:2});
+function save(){if(ref){ref.set(JSON.parse(JSON.stringify(S))).catch(()=>{});}else{try{localStorage.setItem("acad",JSON.stringify(S))}catch(e){}}}
+function plan(){const w=WK[W-1];
+ let h='<div class="weeks">'+WK.map((x,i)=>{const n=[0,1,2,3,4].filter(d=>S.done[(i+1)+"-"+d]).length;return `<button class="wk${i+1===W?" on":""}${n===5?" ok":""}" data-w="${i+1}" aria-label="Semaine ${i+1}">S${i+1}</button>`}).join("")+"</div>";
+ h+=`<h2>Semaine ${W} : ${w.t}</h2>`;
+ [w.d[0],w.d[1],w.d[2],w.d[3],BIL].forEach((x,i)=>{const k=W+"-"+i,t=i===4?"B":i%2?"P":"T",d=!!S.done[k];
+  h+=`<article class="day ${t}${d?" done":""}"><div class="hd"><span class="dn">${DN[i]}</span><span class="tag">${LB[t]}</span></div><h3>${x[0]}</h3><ul>${x[1].split("|").map(p=>"<li>"+p+"</li>").join("")}</ul>${t==="T"?`<button class="btn" data-c="${i}" style="margin-right:8px">Lire le cours</button>`:""}<button class="chk" data-k="${k}" aria-pressed="${d}">${d?"Terminé":"Marquer comme terminé"}</button></article>`});
+ const q=w.q,a=S.qz[W];
+ h+=`<section class="quiz"><h3>Test de la semaine</h3><p>${q[0]}</p>`+q[1].map((o,i)=>`<button class="opt${a!=null?(i===q[2]?" good":i===a?" bad":""):""}" data-q="${i}"${a!=null?" disabled":""}>${o}</button>`).join("")+(a!=null?`<p class="ex">${a===q[2]?"Bonne réponse. ":"Pas tout à fait. "}${q[3]}</p>`:"")+"</section>";
+ h+='<p class="note">Contenu pédagogique, pas un conseil financier. Pratique en compte démo uniquement. La plupart des traders particuliers perdent de l’argent.</p><button class="btn ghost" data-reset>Tout réinitialiser</button>';
+ return h}
+function lesson(){const L=LC[LS.w-1][LS.i?1:0],w=WK[LS.w-1],k=LS.w+"-"+LS.i,d=!!S.done[k];
+ return `<button class="btn ghost" data-back>← Retour au programme</button><h2 style="margin-top:14px">${w.d[LS.i][0]}</h2><p class="note">Semaine ${LS.w} : ${w.t} · ${DN[LS.i]} · Théorie</p><article class="les"><p>${L[0]}</p>`+L[1].map(t=>`<div class="term"><b>${t[0]}</b><span>${t[1]}</span></div>`).join("")+`<div class="exb"><b>Exemple</b><span>${L[2]}</span></div><div class="att"><b>Attention</b><span>${L[3]}</span></div></article><button class="chk" data-k="${k}" aria-pressed="${d}">${d?"Cours terminé":"J’ai terminé ce cours"}</button> <button class="btn ghost" data-back>Retour</button><p class="note">Contenu pédagogique, pas un conseil financier.</p>`}
+function journal(){const T=S.tr,n=T.length,g=T.filter(t=>t.p>0),l=T.filter(t=>t.p<0),sum=T.reduce((a,t)=>a+t.p,0),avg=a=>a.length?a.reduce((x,t)=>x+t.p,0)/a.length:0;
+ const ratio=l.length&&g.length?fmt(avg(g)/Math.abs(avg(l))):"–";
+ let h=`<h2>Journal de trades</h2><div class="stats"><div class="st"><b>${n}</b><span>Trades</span></div><div class="st"><b>${n?Math.round(g.length/n*100)+" %":"–"}</b><span>Taux de réussite</span></div><div class="st"><b class="${sum>0?"pos":sum<0?"neg":""}">${fmt(sum)}</b><span>Résultat total (démo)</span></div><div class="st"><b>${ratio}</b><span>Gain moyen ÷ perte moyenne</span></div></div>`;
+ h+=`<div class="box"><h3>Ajouter un trade en démo</h3><form id="f"><div><label for="a">Actif</label><input id="a" placeholder="ex. ETF monde"></div><div><label for="s">Sens</label><select id="s"><option value="1">Long (achat)</option><option value="-1">Short (vente)</option></select></div><div><label for="e">Prix d’entrée</label><input id="e" type="number" step="any" inputmode="decimal"></div><div><label for="x">Prix de sortie</label><input id="x" type="number" step="any" inputmode="decimal"></div><div><label for="u">Quantité</label><input id="u" type="number" step="any" inputmode="decimal" value="1"></div><div><label for="r">Raison du trade</label><input id="r" placeholder="ex. rebond sur support"></div><div class="w"><button class="btn" type="submit">Enregistrer le trade</button></div></form><p class="note" id="m">${esc(msg)}</p></div>`;
+ h+='<div class="box"><h3>Historique</h3>'+(n?T.map((t,i)=>`<div class="tr"><div>${esc(t.a)} : ${t.s>0?"long":"short"} ${fmt(t.u)} à ${fmt(t.e)}, sortie ${fmt(t.x)}<small>${esc(t.r||"Sans note")}</small></div><div><b class="${t.p>=0?"pos":"neg"}">${fmt(t.p)}</b><br><button data-del="${i}">Supprimer</button></div></div>`).join(""):'<p class="note">Aucun trade pour l’instant. Enregistre ton premier trade démo ci-dessus.</p>')+"</div>";
+ return h}
+const AN=[["Action Alpha (simulée)",100,0.02],["ETF Monde (simulé)",80,0.01],["EUR/USD (simulé)",1.1,0.004]];
+const fp=n=>(+n).toLocaleString("fr-FR",{maximumFractionDigits:4}),rnd=()=>Math.random()+Math.random()+Math.random()-1.5;
+function initSim(){if(S.sim&&S.sim.px)return;S.sim={cash:10000,id:1,pos:[],px:AN.map(a=>{const s=[a[1]];for(let i=1;i<80;i++)s.push(+(s[i-1]*(1+rnd()*a[2]*.8)).toFixed(4));return s})}}
+const last=i=>{const s=S.sim.px[i];return s[s.length-1]},pl=p=>(last(p.i)-p.e)*p.u*p.s,eq=()=>S.sim.cash+S.sim.pos.reduce((a,p)=>a+pl(p),0);
+function closeP(k,why,at){const m=S.sim,j=m.pos.findIndex(p=>p.id===k);if(j<0)return;const p=m.pos[j],x=at??last(p.i),pnl=(x-p.e)*p.u*p.s;m.cash+=pnl;m.pos.splice(j,1);S.tr.unshift({a:AN[p.i][0],s:p.s,e:p.e,x,u:p.u,r:"Simulateur : "+why,p:pnl});save();render()}
+function adv(){const m=S.sim;AN.forEach((a,i)=>{const s=m.px[i];s.push(+(s[s.length-1]*(1+rnd()*a[2]*.8)).toFixed(4));if(s.length>200)s.shift()});
+ m.pos.slice().forEach(p=>{const c=last(p.i);if(p.sl&&(p.s>0?c<=p.sl:c>=p.sl))closeP(p.id,"stop-loss",p.sl);else if(p.tp&&(p.s>0?c>=p.tp:c<=p.tp))closeP(p.id,"take-profit",p.tp)});save();render()}
+function order(s){const m=S.sim,u=parseFloat(FV.u),sl=parseFloat(FV.sl)||0,tp=parseFloat(FV.tp)||0,c=last(AS);
+ if(!(u>0)){msg2="Indique une quantité positive."}
+ else if(m.pos.reduce((a,p)=>a+p.u*p.e,0)+u*c>eq()){msg2="Montant trop élevé : il dépasse ton capital (pas de levier ici)."}
+ else if(sl&&(s>0?sl>=c:sl<=c)){msg2="Le stop-loss doit être sous le prix pour un achat, au-dessus pour une vente."}
+ else if(tp&&(s>0?tp<=c:tp>=c)){msg2="Le take-profit doit être au-dessus du prix pour un achat, sous le prix pour une vente."}
+ else{m.pos.push({id:m.id++,i:AS,s,u,e:c,sl,tp});msg2="";save()}render()}
+function simUI(){const m=S.sim,s=m.px[AS],c=last(AS),ch=(c/s[s.length-2]-1)*100,pts=s.slice(-60),mn=Math.min(...pts),mx=Math.max(...pts),X=300,H=120,lat=eq()-m.cash;
+ const line=pts.map((v,i)=>(i/(pts.length-1)*X).toFixed(1)+","+(H-8-(v-mn)/(mx-mn||1)*(H-16)).toFixed(1)).join(" ");
+ let h=`<h2>Simulateur en argent fictif</h2><div class="stats"><div class="st"><b>${fmt(eq())} €</b><span>Capital total</span></div><div class="st"><b class="${lat>=0?"pos":"neg"}">${fmt(lat)} €</b><span>Résultat latent</span></div></div>`;
+ h+='<div class="weeks">'+AN.map((a,i)=>`<button class="wk${i===AS?" on":""}" data-as="${i}">${a[0].split(" (")[0]}</button>`).join("")+"</div>";
+ h+=`<div class="box"><h3>${AN[AS][0]} : ${fp(c)} <span class="${ch>=0?"pos":"neg"}">${ch>=0?"+":""}${fmt(ch)} %</span></h3><svg class="ch" viewBox="0 0 ${X} ${H}" role="img" aria-label="Évolution du prix sur 60 jours"><polyline points="${line}"/></svg></div>`;
+ h+=`<div class="box"><h3>Passer un ordre</h3><div class="stats"><div><label for="qty">Quantité</label><input id="qty" data-f="u" type="number" step="any" inputmode="decimal" value="${esc(FV.u)}"></div><div><label for="sl">Stop-loss (prix)</label><input id="sl" data-f="sl" type="number" step="any" inputmode="decimal" value="${esc(FV.sl)}"></div><div><label for="tp">Take-profit (prix)</label><input id="tp" data-f="tp" type="number" step="any" inputmode="decimal" value="${esc(FV.tp)}"></div></div><div class="row"><button class="btn buy" data-ord="1">Acheter</button><button class="btn sell" data-ord="-1">Vendre</button></div><p class="note">${esc(msg2)}</p><button class="btn" style="width:100%" data-adv>Avancer d’un jour</button></div>`;
+ h+='<div class="box"><h3>Positions ouvertes</h3>'+(m.pos.length?m.pos.map(p=>{const v=pl(p);return `<div class="tr"><div>${AN[p.i][0].split(" (")[0]} : ${p.s>0?"long":"short"} ${fmt(p.u)} à ${fp(p.e)}<small>SL ${p.sl?fp(p.sl):"aucun"}, TP ${p.tp?fp(p.tp):"aucun"}</small></div><div><b class="${v>=0?"pos":"neg"}">${fmt(v)}</b><br><button data-cl="${p.id}">Clôturer</button></div></div>`}).join(""):'<p class="note">Aucune position. Choisis un actif, fixe tes stops et passe un ordre.</p>')+"</div>";
+ return h+'<p class="note">Prix générés au hasard : ce n’est pas un vrai marché. Les trades clôturés s’ajoutent automatiquement à ton journal.</p><button class="btn ghost" data-simreset>Recommencer avec 10 000 €</button>'}
+function render(){const d=Object.values(S.done).filter(Boolean).length;
+ $("#pct").textContent=Math.round(d/60*100)+" %";$("#bar").style.width=d/60*100+"%";
+ $("#main").innerHTML=tab==="plan"&&LS?lesson():tab==="plan"?plan():tab==="sim"?simUI():journal();
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab))}
+let rs=false;
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.t){tab=b.dataset.t;LS=null;render();scrollTo(0,0)}
+ else if(b.dataset.c!==undefined){LS={w:W,i:+b.dataset.c};render();scrollTo(0,0)}
+ else if(b.dataset.back!==undefined){LS=null;render();scrollTo(0,0)}
+ else if(b.dataset.w){W=+b.dataset.w;LS=null;render()}
+ else if(b.dataset.k){S.done[b.dataset.k]=!S.done[b.dataset.k];save();render()}
+ else if(b.dataset.q!==undefined){S.qz[W]=+b.dataset.q;save();render()}
+ else if(b.dataset.as!==undefined){AS=+b.dataset.as;render()}
+ else if(b.dataset.adv!==undefined){adv()}
+ else if(b.dataset.ord){order(+b.dataset.ord)}
+ else if(b.dataset.cl!==undefined){closeP(+b.dataset.cl,"clôture manuelle")}
+ else if(b.dataset.simreset!==undefined){S.sim=null;initSim();save();render()}
+ else if(b.dataset.del!==undefined){S.tr.splice(+b.dataset.del,1);save();render()}
+ else if(b.dataset.reset!==undefined){if(!rs){rs=true;b.textContent="Confirmer : tout effacer ?";return}rs=false;S.done={};S.qz={};S.tr=[];save();render()}});
+document.addEventListener("submit",e=>{e.preventDefault();
+ const v=id=>$("#"+id).value,s=+v("s"),en=parseFloat(v("e")),x=parseFloat(v("x")),u=parseFloat(v("u")),a=v("a").trim();
+ if(!a||![en,x,u].every(Number.isFinite)||u<=0){msg="Renseigne l’actif, le prix d’entrée, le prix de sortie et une quantité positive.";render();return}
+ msg="";S.tr.unshift({a,s,e:en,x,u,r:v("r").trim(),p:(x-en)*u*s});save();render()});
+document.addEventListener("input",e=>{if(e.target.dataset.f)FV[e.target.dataset.f]=e.target.value});
+try{Object.assign(S,JSON.parse(localStorage.getItem("acad")||"{}"))}catch(e){}initSim();
+render();
+if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+
+</script></body></html>

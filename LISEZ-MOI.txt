@@ -1,0 +1,35 @@
+ACADÉMIE TRADING : application installable
+==========================================
+
+Contenu du dossier
+- index.html : l'application (page d'accueil)
+- manifest.webmanifest : nom, couleurs et icônes de l'application
+- sw.js : fonctionnement sans internet (après la première visite)
+- icons/ : le logo en plusieurs tailles
+
+MÉTHODE 1 : la plus simple (sans installation)
+Envoie le dossier ou seulement index.html (avec le dossier icons) sur le téléphone,
+puis ouvre index.html avec le navigateur. Ça marche, mais l'icône sur l'écran d'accueil
+et le mode sans internet ne sont pas disponibles de cette façon.
+
+MÉTHODE 2 : vraie application installable (recommandée)
+1. Mets le dossier en ligne sur un hébergement gratuit qui fournit une adresse https,
+   par exemple Netlify (page « Netlify Drop » : tu glisses le dossier dedans) ou
+   Cloudflare Pages. Tu obtiens un lien.
+2. Ouvre ce lien sur le téléphone, avec Chrome (Android) ou Safari (iPhone).
+3. Android (Chrome) : touche les trois points, puis « Installer l'application »
+   (ou « Ajouter à l'écran d'accueil »).
+   iPhone (Safari) : touche « Partager », puis « Sur l'écran d'accueil ».
+4. L'icône apparaît sur l'écran d'accueil et l'application s'ouvre en plein écran.
+   Elle marche ensuite aussi sans internet.
+
+Tu peux envoyer le même lien à n'importe qui : pas besoin de compte Claude.
+
+Important : la progression et le journal sont gardés dans le navigateur de chaque
+téléphone. Si on efface les données du navigateur, elles sont perdues.
+
+MÉTHODE 3 : fichier APK Android (facultatif)
+Avec le lien https de la méthode 2, le site PWABuilder peut transformer l'application
+en fichier APK à installer sur Android.
+
+Contenu pédagogique, pas un conseil financier. Pratique en compte démo uniquement.
